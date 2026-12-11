@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b35">
+  <meta name="description" content="Get the details you need to register for a free Wecan Academy Season 7 course.">
+  <title>Register — Wecan Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Wecan Academy home"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a class="nav-cta" href="register.html" aria-current="page">Register <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero register-hero">
+      <p class="eyebrow eyebrow-green">SEASON 7 · FREE TUITION</p>
+      <h1>Take the first<br><span>step.</span></h1>
+      <p>Choose your course and send an enquiry to 0705 129 313 on WhatsApp. Your message opens prefilled; it is only sent when you tap Send.</p>
+    </section>
+    <section class="register-layout section">
+      <div class="registration-info">
+        <div class="info-panel">
+          <p class="eyebrow">INTAKE DAY</p><h2>9 <span>January 2027</span></h2>
+          <div class="info-line"><span class="info-symbol">⌖</span><div><small>REGISTRATION VENUE</small><strong>Usenge Chief’s Camp</strong></div></div>
+          <div class="info-line"><span class="info-symbol">✳</span><div><small>PLEASE NOTE</small><strong>First come, first served</strong></div></div>
+          <div class="info-line"><span class="info-symbol">◎</span><div><small>TUITION</small><strong>100% free</strong></div></div>
+        </div>
+        <div class="contact-panel"><p>Questions before you visit?</p><a href="https://wa.me/254705129313?text=Hello%2C%20I%E2%80%99d%20like%20to%20ask%20about%20Wecan%20Academy%20Season%207." target="_blank" rel="noopener noreferrer">WhatsApp 0705 129 313 ↗</a><small>Message to confirm registration arrangements.</small></div>
+      </div>
+      <div class="form-panel">
+        <p class="eyebrow eyebrow-green">PLAN YOUR VISIT</p><h2>Save your course choice</h2>
+        <p class="form-intro">Save your reminder on this device, then continue to WhatsApp with your name, phone number and course prefilled. Nothing is sent until you tap Send in WhatsApp.</p>
+        <form id="registration-form">
+          <label for="student-name">Your name <span>*</span></label>
+          <input id="student-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Achieng Otieno">
+          <label for="student-phone">Phone number <span>*</span></label>
+          <input id="student-phone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. 07xx xxx xxx">
+          <label for="course-choice">Course you’re interested in <span>*</span></label>
+          <select id="course-choice" name="course" required>
+            <option value="">Choose one course</option>
+            <option>Computer Packages</option><option>Hair and Beauty</option><option>Mindset Education</option><option>Theology</option><option>Sign Language</option><option>Electrical Installation</option><option>Automotive Engineering</option><option>Paramedics</option><option>Entrepreneurship</option><option>Digital marketing</option><option>Dance Choreography</option><option>Catering</option>
+          </select>
+          <button class="button button-dark form-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="official-link"><span>Official registration portal from the flyer:</span><a href="https://usenge.iyfcentre.org" target="_blank" rel="noopener noreferrer">usenge.iyfcentre.org ↗</a></div>
+        <button class="clear-reminder" id="clear-reminder" type="button" hidden>Clear saved reminder</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a><p>Season 7 · Usenge, Kenya</p>
+    <div><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div><small class="footer-end">© <span data-year></span> Wecan Academy</small>
+  </footer>
+</body>
+</html>

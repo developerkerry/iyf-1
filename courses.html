@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b35">
+  <meta name="description" content="Browse all Season 7 departments and courses at Wecan Academy.">
+  <title>Courses — Wecan Academy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Wecan Academy home"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="courses.html" aria-current="page">Courses</a><a href="contact.html">Contact</a><a class="nav-cta" href="register.html">Register <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow eyebrow-green">SEASON 7 · COURSE DIRECTORY</p>
+      <h1>Find the skill<br>you want to <span>build.</span></h1>
+      <p>Choose one course at a time. Season 7 tuition is 100% free and places are first come, first served.</p>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Search courses or departments" autocomplete="off"><span class="search-hint">⌘ K</span></label>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+    </section>
+    <section class="course-directory section">
+      <div class="directory-grid" id="course-list">
+        <article class="department-card" id="computer" data-search="computer computer packages">
+          <span class="department-icon">⌘</span><p class="department-label">01 / DIGITAL BASICS</p><h2>Computer Dept</h2><ul><li>Computer Packages</li></ul><a href="register.html?course=Computer%20Packages" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="beauty" data-search="cosmetology hair beauty">
+          <span class="department-icon">✿</span><p class="department-label">02 / PERSONAL CARE</p><h2>Cosmetology Dept</h2><ul><li>Hair and Beauty</li></ul><a href="register.html?course=Hair%20and%20Beauty" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="leadership" data-search="leadership mindset education theology">
+          <span class="department-icon">✳</span><p class="department-label">03 / GROWTH</p><h2>Leadership Dept</h2><ul><li>Mindset Education</li><li>Theology</li></ul><a href="register.html?course=Mindset%20Education" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="language" data-search="language sign">
+          <span class="department-icon">文</span><p class="department-label">04 / COMMUNICATION</p><h2>Language Dept</h2><ul><li>Sign Language</li></ul><a href="register.html?course=Sign%20Language" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="technical" data-search="technical electrical installation automotive engineering paramedics">
+          <span class="department-icon">⚙</span><p class="department-label">05 / HANDS-ON SKILLS</p><h2>Technical Dept</h2><ul><li>Electrical Installation</li><li>Automotive Engineering</li><li>Paramedics</li></ul><a href="register.html?course=Electrical%20Installation" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="business" data-search="business entrepreneurship digital marketing">
+          <span class="department-icon">↗</span><p class="department-label">06 / ENTERPRISE</p><h2>Business Dept</h2><ul><li>Entrepreneurship</li><li>Digital marketing</li></ul><a href="register.html?course=Entrepreneurship" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="talent" data-search="talent dance choreography">
+          <span class="department-icon">♫</span><p class="department-label">07 / CREATIVE ARTS</p><h2>Talent Dept</h2><ul><li>Dance Choreography</li></ul><a href="register.html?course=Dance%20Choreography" class="small-link">Choose this course <span>→</span></a>
+        </article>
+        <article class="department-card" id="hospitality" data-search="hospitality catering">
+          <span class="department-icon">◒</span><p class="department-label">08 / HOSPITALITY</p><h2>Hospitality Dept</h2><ul><li>Catering</li></ul><a href="register.html?course=Catering" class="small-link">Choose this course <span>→</span></a>
+        </article>
+      </div>
+      <p class="no-results" id="no-results" hidden>No matching courses. Try another search.</p>
+      <p class="course-note"><span>✳</span> The flyer lists Electrical Installation once. Contact the academy to confirm course availability and details.</p>
+    </section>
+    <section class="callout">
+      <div><p class="eyebrow">FIRST COME, FIRST SERVED</p><h2>Found your course?</h2><p>Visit IYF Centre to register for the Season 7 intake.</p></div>
+      <a class="button button-dark" href="register.html">How to register <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a><p>Season 7 · Usenge, Kenya</p>
+    <div><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div><small class="footer-end">© <span data-year></span> Wecan Academy</small>
+  </footer>
+</body>
+</html>
