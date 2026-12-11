@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b35">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>window.addEventListener("beforeinstallprompt", function (event) { event.preventDefault(); window.__wecanInstallPrompt = event; });</script>
   <meta name="description" content="Browse all Season 7 departments and courses at Wecan Academy.">
   <title>Courses — Wecan Academy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -17,6 +24,7 @@
       <a href="index.html">Home</a><a href="courses.html" aria-current="page">Courses</a><a href="contact.html">Contact</a><a class="nav-cta" href="register.html">Register <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <p class="install-status" data-install-status role="status" aria-live="polite"></p>
   <main>
     <section class="page-hero">
       <p class="eyebrow eyebrow-green">SEASON 7 · COURSE DIRECTORY</p>
@@ -61,7 +69,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a><p>Season 7 · Usenge, Kenya</p>
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a><p>Season 7 · Bondo, Kenya</p>
     <div><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div><small class="footer-end">© <span data-year></span> Wecan Academy</small>
   </footer>
 </body>

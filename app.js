@@ -20,6 +20,76 @@ document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
 
+const installAppButton = document.querySelector("[data-install-app]");
+const installStatus = document.querySelector("[data-install-status]");
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+  navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+    console.error("Offline support could not be enabled.", error);
+    if (installStatus) {
+      installStatus.textContent = "Offline support could not be enabled. Open this site over HTTPS and reload.";
+    }
+  });
+}
+
+if (installAppButton && installStatus) {
+  let deferredInstallPrompt = window.__wecanInstallPrompt || null;
+
+  if (isStandalone) {
+    installAppButton.hidden = true;
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    window.__wecanInstallPrompt = event;
+    installAppButton.hidden = false;
+  });
+
+  installAppButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) {
+      if (window.location.protocol === "file:") {
+        installStatus.textContent = "This file preview cannot be installed. Run `python -m http.server 8000` in the project folder, then open http://localhost:8000, or publish the app over HTTPS.";
+        return;
+      }
+
+      if (!window.isSecureContext) {
+        installStatus.textContent = "Installation requires a secure connection. Open this site over HTTPS or from localhost.";
+        return;
+      }
+
+      const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent)
+        || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      installStatus.textContent = isAppleMobile
+        ? "To install on iPhone or iPad, use Share, then Add to Home Screen."
+        : "Your browser did not offer an install prompt. In Chrome or Edge, open the ⋮ menu and choose Install Wecan Academy or Apps > Install this site as an app.";
+      return;
+    }
+
+    try {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      installStatus.textContent = choice.outcome === "accepted"
+        ? "Wecan Academy is installed and ready to use offline."
+        : "App installation was canceled.";
+    } catch (error) {
+      console.error("App installation prompt failed.", error);
+      installStatus.textContent = "The install prompt could not be opened. Try the install option in your browser menu.";
+    } finally {
+      deferredInstallPrompt = null;
+      window.__wecanInstallPrompt = null;
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    installAppButton.hidden = true;
+    installStatus.textContent = "Wecan Academy is installed and ready to use offline.";
+    deferredInstallPrompt = null;
+    window.__wecanInstallPrompt = null;
+  });
+}
+
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
 if (menuToggle && primaryNav) {
@@ -112,7 +182,12 @@ if (registrationForm) {
       `Course: ${reminder.course}`,
       "Please share registration details."
     ].join("\n");
-    window.location.assign(`https://wa.me/254705129313?text=${encodeURIComponent(message)}`);
+    const whatsappWindow = window.open(`https://wa.me/254705129313?text=${encodeURIComponent(message)}`, "_blank");
+    if (!whatsappWindow) {
+      status.textContent = "Reminder saved on this device. Your browser blocked WhatsApp from opening; use the WhatsApp link on this page when you have internet.";
+    } else if (!navigator.onLine) {
+      status.textContent = "Reminder saved on this device. WhatsApp needs an internet connection to send your message.";
+    }
   });
 
   clearButton.addEventListener("click", () => {

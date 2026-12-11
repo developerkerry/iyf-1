@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b35">
-  <meta name="description" content="Explore free Season 7 courses at Wecan Academy, Usenge. Choose a course and register at IYF Centre.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>window.addEventListener("beforeinstallprompt", function (event) { event.preventDefault(); window.__wecanInstallPrompt = event; });</script>
+  <meta name="description" content="Explore free Season 7 courses at Wecan Academy, Bondo. Choose a course and register at IYF Centre.">
   <title>Wecan Academy — Season 7</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -22,6 +29,7 @@
       <a class="nav-cta" href="register.html">Register <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <p class="install-status" data-install-status role="status" aria-live="polite"></p>
 
   <main>
     <section class="hero">
@@ -47,7 +55,7 @@
     <section class="quick-facts" aria-label="Intake details">
       <article><span class="fact-icon">◎</span><div><span class="fact-label">TUITION</span><strong>100% free</strong></div></article>
       <article><span class="fact-icon">▦</span><div><span class="fact-label">INTAKE</span><strong>9 January 2027</strong></div></article>
-      <article><span class="fact-icon">⌖</span><div><span class="fact-label">VENUE</span><strong>Usenge Chief’s Camp</strong></div></article>
+      <article><span class="fact-icon">⌖</span><div><span class="fact-label">VENUE</span><strong>Bondo Youth Center next to Barkowino Stadium</strong></div></article>
     </section>
 
     <section class="section courses-preview">
@@ -71,7 +79,7 @@
 
   <footer class="site-footer">
     <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a>
-    <p>Season 7 · Usenge, Kenya</p>
+    <p>Season 7 · Bondo, Kenya</p>
     <div><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div>
     <small class="footer-end">© <span data-year></span> Wecan Academy</small>
   </footer>

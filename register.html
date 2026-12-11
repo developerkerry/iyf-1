@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b35">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>window.addEventListener("beforeinstallprompt", function (event) { event.preventDefault(); window.__wecanInstallPrompt = event; });</script>
   <meta name="description" content="Get the details you need to register for a free Wecan Academy Season 7 course.">
   <title>Register — Wecan Academy</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -17,6 +24,7 @@
       <a href="index.html">Home</a><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a class="nav-cta" href="register.html" aria-current="page">Register <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+  <p class="install-status" data-install-status role="status" aria-live="polite"></p>
   <main>
     <section class="page-hero register-hero">
       <p class="eyebrow eyebrow-green">SEASON 7 · FREE TUITION</p>
@@ -27,7 +35,7 @@
       <div class="registration-info">
         <div class="info-panel">
           <p class="eyebrow">INTAKE DAY</p><h2>9 <span>January 2027</span></h2>
-          <div class="info-line"><span class="info-symbol">⌖</span><div><small>REGISTRATION VENUE</small><strong>Usenge Chief’s Camp</strong></div></div>
+          <div class="info-line"><span class="info-symbol">⌖</span><div><small>REGISTRATION VENUE</small><strong>Bondo Youth Center next to Barkowino Stadium</strong></div></div>
           <div class="info-line"><span class="info-symbol">✳</span><div><small>PLEASE NOTE</small><strong>First come, first served</strong></div></div>
           <div class="info-line"><span class="info-symbol">◎</span><div><small>TUITION</small><strong>100% free</strong></div></div>
         </div>
@@ -49,13 +57,13 @@
           <button class="button button-dark form-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">→</span></button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
-        <div class="official-link"><span>Official registration portal from the flyer:</span><a href="https://usenge.iyfcentre.org" target="_blank" rel="noopener noreferrer">usenge.iyfcentre.org ↗</a></div>
+        <div class="official-link"><span>Official registration portal from the flyer:</span><a href="https://bondoacademy.iyfkenya.org" target="_blank" rel="noopener noreferrer">bondoacademy.iyfkenya.org ↗</a></div>
         <button class="clear-reminder" id="clear-reminder" type="button" hidden>Clear saved reminder</button>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a><p>Season 7 · Usenge, Kenya</p>
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">W</span><span>WECAN <small>ACADEMY</small></span></a><p>Season 7 · Bondo, Kenya</p>
     <div><a href="courses.html">Courses</a><a href="contact.html">Contact</a><a href="register.html">Register</a></div><small class="footer-end">© <span data-year></span> Wecan Academy</small>
   </footer>
 </body>
